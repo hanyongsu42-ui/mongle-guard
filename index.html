@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>몽글 수호대</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="몽글이를 부르고, 합치고, 밤을 지키는 세로형 타워 디펜스. 설치·로그인 없이 오프라인으로 즐겨요.">
+<meta name="theme-color" content="#10162e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <main id="screen"></main>
+  <section id="battle" hidden>
+    <header class="hud">
+      <div class="hud-gate">
+        <div class="hud-line"><span class="ic" data-ic="gate"></span><b id="h-hp">20/20</b><span id="h-shield" class="shield" hidden></span></div>
+        <div class="bar-line"><i id="h-hpbar"></i></div>
+      </div>
+      <div class="hud-wave"><b id="h-wave"></b><div id="h-next" class="next"></div></div>
+      <div class="hud-dust"><span class="ic" data-ic="dust"></span><b id="h-dust">8/20</b></div>
+      <button class="icon-btn" id="h-pause" data-act="pause"><span class="ic" data-ic="pause"></span></button>
+    </header>
+    <div class="field" id="field-box">
+      <canvas id="field" role="img"></canvas>
+      <div id="prep" class="prep" hidden></div>
+      <div id="hint" class="hint" hidden></div>
+      <div id="info" class="info" hidden></div>
+      <div id="count" class="count" hidden></div>
+    </div>
+    <footer class="bar">
+      <button id="b-summon" class="summon" data-act="summon"><i id="b-fill"></i><span class="lbl"></span><span class="cost"><span class="ic" data-ic="dust"></span><b id="b-cost">4</b></span></button>
+      <div class="skills">
+        <button id="b-posil" class="skill" data-act="skill" data-id="posil"></button>
+        <button id="b-mongi" class="skill" data-act="skill" data-id="mongi"></button>
+      </div>
+      <div class="side">
+        <button id="b-speed" class="speed" data-act="speed"></button>
+        <button id="b-bag" class="speed bag" data-act="bag"><span class="ic" data-ic="bag"></span></button>
+      </div>
+    </footer>
+  </section>
+  <div id="overlay"></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+</div>
+<noscript>이 게임은 자바스크립트를 켜야 시작할 수 있어요.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
